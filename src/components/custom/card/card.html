@@ -1,0 +1,91 @@
+<div data-fls-card class="card">
+
+	<div class="card-slider">
+		<div class="card-slider__nav" data-card-slider-nav></div>
+
+		<div class="swiper swiper-product">
+			<!-- Additional required wrapper -->
+			<div class="swiper-wrapper">
+				<!-- Slides -->
+				<div class="swiper-slide">
+					<img src="@img/cards/card1.png" alt="Image">
+				</div>
+				<div class="swiper-slide">
+					<img src="@img/cards/card2.png" alt="Image">
+				</div>
+				<div class="swiper-slide">
+					<img src="@img/cards/card3.png" alt="Image">
+				</div>
+
+			</div>
+			<!-- If we need pagination -->
+			<div class="swiper-pagination"></div>
+
+		</div>
+	</div>
+
+	<div class="card-info">
+		<div class="card-info__exist">
+			<p>В наличии</p>
+		</div>
+
+		<div class="card-info__labels">
+			<div class="card-price">
+
+				<div class="card-price__new">
+					<p>600 ₽</p>
+				</div>
+
+				<div class="card-price__old">
+					<p>1100 ₽</p>
+				</div>
+
+			</div>
+
+			<div class="card-grade">
+				<div class="card-grade__star">
+					<svg>
+						<use xlink:href="__spritemap#sprite-star"></use>
+					</svg>
+				</div>
+
+				<div class="card-grade__number">
+					<p>4.8</p>
+				</div>
+			</div>
+
+		</div>
+
+		<a href="#" class="card-info__name">
+			Бусы из элитного шунгита
+		</a>
+
+	</div>
+
+	<div class="card-hover">
+		<button type="button"
+			class="card-hover__button card-hover__button_bag">
+			<span class="card-hover__icon">
+				<svg>
+					<use xlink:href="__spritemap#sprite-bag"></use>
+				</svg>
+			</span>
+
+			<span class="card-hover__text">
+				В корзину
+			</span>
+		</button>
+
+		<button type="button" data-fls-popup-link='product'
+			class="card-hover__button card-hover__button_eye" data-id="46">
+
+			<span class="card-hover__icon">
+				<svg>
+					<use xlink:href="__spritemap#sprite-eye"></use>
+				</svg>
+			</span>
+
+		</button>
+	</div>
+
+</div>

@@ -1,0 +1,89 @@
+.scroll-top {
+	position: fixed;
+	z-index: 43;
+	bottom: 2.4rem;
+	left: 2.4rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 6rem;
+	height: 6rem;
+	padding: 0;
+	color: var(--orange, #f46f4c);
+	background: rgba(255, 255, 255, 0.3);
+	border: none;
+	border-radius: 50%;
+	box-shadow: 0 0.4rem 1.2rem var(--rgba-black-15, rgba(0, 0, 0, 0.15));
+	cursor: pointer;
+	transition:
+		opacity 0.3s ease,
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+
+	@media (any-hover: hover) {
+		&:hover {
+			box-shadow: 0 0.6rem 1.6rem var(--rgba-black-20, rgba(0, 0, 0, 0.2));
+			transform: translateY(-0.2rem);
+		}
+	}
+
+	@media (width <= toEm($mobile)) {
+		bottom: 1.6rem;
+		left: 1.6rem;
+		width: 5rem;
+		height: 5rem;
+	}
+
+	&__arrow {
+		position: relative;
+		z-index: 1;
+		width: 2.4rem;
+		height: 2.4rem;
+		color: var(--orange, #f46f4c);
+
+		svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&__progress {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 6rem;
+		height: 6rem;
+		transform: translate(-50%, -50%) rotate(-90deg);
+		pointer-events: none;
+	}
+
+	&__circle {
+		fill: none;
+		stroke-width: 4;
+
+		&_bg {
+			stroke: var(--gray-f0, #f0f0f0);
+		}
+
+		&_progress {
+			transition: stroke-dashoffset 0.3s ease;
+			stroke: var(--orange, #f46f4c);
+			stroke-linecap: round;
+			stroke-dasharray: calc(2 * 3.142 * 26);
+			stroke-dashoffset: 0;
+		}
+	}
+
+	// Состояние скрытия
+	&.hidden {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	// Состояние видимости
+	&.visible {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}

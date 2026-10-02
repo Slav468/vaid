@@ -1,0 +1,264 @@
+.chapter {
+	display: flex;
+	flex-direction: column;
+	gap: 2.4rem;
+	width: calc(100% - 29.6rem - 2.4rem);
+
+	@media (width <= toEm(991)) {
+		width: 100%;
+	}
+
+	&-head {
+		display: flex;
+		width: 100%;
+	}
+
+	&-body {
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+		width: 100%;
+
+		// Сбрасываем gap в развёрнутом состоянии слайдера
+		&--expanded {
+			gap: 0;
+		}
+	}
+
+	&-button {
+		display: flex;
+		width: 100%;
+		margin-block-start: 1.6rem;
+
+		& button {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 100%;
+			padding-block: 1.6rem;
+			font-size: 2rem;
+			font-weight: 500;
+			line-height: 1.2;
+			color: var(--gray-41, #414243);
+			background: var(--white-blue, #f5f7f9);
+			border-radius: 0.8rem;
+			transition: all 0.3s ease 0s;
+
+			html:not([data-fls-touch]) & {
+				@media (any-hover: hover), (pointer: fine) {
+					&:hover {
+						color: var(--white, #ffffff);
+						background: var(--orange, #f46f4c);
+					}
+				}
+			}
+		}
+	}
+
+	&-slider {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 5rem;
+		width: 100%;
+
+		&:has(.chapter-slider__link) {
+			& .swiper {
+				&-button {
+					&-next {
+						right: 13.2rem;
+					}
+				}
+			}
+		}
+
+		& .swiper {
+			&-button {
+				&-prev {
+					display: none;
+				}
+
+				&-next {
+					position: absolute;
+					top: 50%;
+					right: 0;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					width: 4.2rem;
+					height: 4rem;
+					background: var(--white, #ffffff);
+					border-radius: 50%;
+					box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.25);
+					cursor: pointer;
+					translate: 0 -50%;
+					backdrop-filter: blur(8px);
+
+					& svg {
+						width: 30%;
+						height: 50%;
+						rotate: 180deg;
+					}
+				}
+			}
+		}
+
+		&__link {
+			font-size: 1.8rem;
+			font-weight: 500;
+			line-height: 1.2;
+			color: var(--gray-41, #414243);
+			text-wrap: nowrap;
+		}
+
+		&.descktop-view {
+			@media (width <= toEm(991)) {
+				display: none;
+			}
+		}
+	}
+
+	&-swiper {
+		position: relative;
+		width: 100%;
+
+		& .swiper {
+			&-slide {
+				width: fit-content;
+			}
+		}
+
+		// Режим "Все подборки" - обычный блок с fit-content элементами
+		&--expanded {
+			display: block;
+			height: auto !important;
+
+			& .swiper-wrapper {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1.2rem;
+				height: auto;
+			}
+
+			& .swiper-slide {
+				flex-shrink: 0;
+				position: static;
+				width: fit-content;
+				margin-right: 0 !important;
+			}
+		}
+
+		// Скрываем кнопки навигации в развёрнутом состоянии
+		&--expanded ~ .swiper-button-prev,
+		&--expanded ~ .swiper-button-next {
+			display: none;
+		}
+	}
+
+	&-link {
+		display: flex;
+
+		&__link {
+			display: flex;
+			align-items: center;
+			gap: 0.8rem;
+			padding: 0.8rem;
+			background: var(--white-blue, #f5f7f9);
+			border-radius: 0.8rem;
+		}
+
+		&__img {
+			flex-shrink: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 6rem;
+			height: 6rem;
+
+			& img {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+			}
+		}
+
+		&__text {
+			font-size: 1.8rem;
+			font-weight: 400;
+			line-height: 1.2;
+			color: var(--gray-41, #414243);
+			text-wrap: nowrap;
+
+			@media (width <= toEm(991)) {
+				text-wrap: wrap;
+			}
+		}
+	}
+
+	& .show {
+		&__title {
+		}
+
+		&__text {
+			font-size: 2rem;
+			font-weight: 400;
+			line-height: 1.5;
+			color: var(--gray-52, #525964);
+
+			& h2 {
+				font-size: 3.2rem;
+				font-weight: 600;
+				line-height: 1.5;
+
+				@media (width <= toEm(991)) {
+					font-size: 2.4rem;
+				}
+			}
+
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6,
+			p,
+			ol,
+			ul,
+			li,
+			a {
+				margin: revert;
+				padding: revert;
+				list-style: revert;
+			}
+
+			& a {
+				text-decoration: underline;
+				transition:
+					color 0.3s ease 0s,
+					text-decoration-color 0.3s ease 0s;
+
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							text-decoration: underline;
+							color: var(--orange, #f46f4c);
+						}
+					}
+				}
+			}
+
+			@media (width <= toEm(991)) {
+				font-size: 1.6rem;
+				line-height: 1.5;
+			}
+		}
+
+		&__button {
+			@media (width <= toEm(991)) {
+				font-size: 1.6rem;
+				font-weight: 400;
+				line-height: 1.5;
+			}
+		}
+	}
+}

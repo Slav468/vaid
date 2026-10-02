@@ -1,0 +1,113 @@
+body {
+	.--fullpage-init & {
+		// Чтобы выключить обновление страницы свайпом на телефоне
+		overflow: hidden;
+		touch-action: none;
+		overscroll-behavior: none;
+	}
+}
+
+// Оболочка секций
+[data-fls-fullpage] {
+	min-height: 100svh;
+
+	.--fullpage-init & {
+		position: relative;
+
+		// Для того чтобы секции не перекрывали буллеты
+		z-index: 1;
+		overflow: hidden;
+
+		// Относительно чего позиционируются секции
+		touch-action: none;
+	}
+}
+
+// Секция
+[data-fls-fullpage-section] {
+	.--fullpage-switching & {
+		touch-action: none;
+	}
+
+	.--fullpage-init & {
+		position: absolute;
+		inset: 0;
+		overflow: auto;
+		width: 100%;
+		height: 100%;
+	}
+
+	// Модификации
+	.--fullpage-init .slider-mode &,
+	.--fullpage-init .cards-mode & {
+		transition: transform 0.7s cubic-bezier(0.55, 0.085, 0, 0.99) 0s;
+	}
+
+	.--fullpage-init .fade-mode & {
+		transition:
+			opacity 0.5s ease-in-out 0s,
+			visibility 0.5s ease-in-out 0s;
+	}
+}
+
+// Оболочка буллетов
+.--fullpage-bullets {
+	position: fixed;
+	z-index: 2;
+	top: 50%;
+	right: toRem(40);
+	display: flex;
+	flex-flow: column wrap;
+	justify-content: center;
+	align-items: center;
+	gap: toRem(10);
+	max-height: 100%;
+	transform: translate(0, -50%);
+
+	@media (max-width: $pc) {
+		right: toRem(20);
+	}
+
+	@media (max-width: $mobileSmall) {
+		top: auto;
+		right: 50%;
+		bottom: toRem(20);
+		flex-direction: row;
+		transform: translate(50%, 0);
+	}
+
+	// Булет
+	& .--fullpage-bullet {
+		flex: 0 0 toRem(20);
+		width: toRem(20);
+		height: toRem(20);
+		background-color: var(--blue-10, #100c46);
+		border: toRem(1) solid var(--white, #ffffff);
+		border-radius: toRem(10);
+		box-shadow:
+			toRem(0) toRem(0) toRem(3) var(--blue-62, #6257fe),
+			0 0 toRem(30) var(--rgba-white-80, rgba(255, 255, 255, 0.8));
+		opacity: 0.6;
+		cursor: pointer;
+		transition:
+			transform 0.4s ease-in-out 0s,
+			opacity 0.4s ease-in-out 0s,
+			background-color 0.4s ease-in-out 0s,
+			box-shadow 0.4s ease-in-out 0s;
+
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 1;
+			}
+		}
+	}
+
+	& .--fullpage-bullet-active {
+		background-color: var(--blue-62, #6257fe);
+		box-shadow:
+			toRem(5) toRem(2) toRem(3) var(--blue-10, #100c46),
+			0 0 toRem(30) var(--rgba-white-80, rgba(255, 255, 255, 0.8));
+		opacity: 1;
+		transform: translate3d(toRem(-5), toRem(-2), 0);
+	}
+}

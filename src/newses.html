@@ -1,0 +1,56 @@
+<template src="@components/templates/chosen/chosen.html" locals='{
+		"title":"Новости",
+		"lang":"ru",
+		"preloader": {
+			"enable":"false",
+			"once":"false"
+		},
+		"keywords":"",
+		"description":""
+	}'>
+	<block name="header">
+		<include src="@components/layout/header/header.html"
+			locals='{"active":"chosen"}'></include>
+	</block>
+
+	<block name="breadcrumbs">
+		<div data-fls-breadcrumbs class="breadcrumbs">
+			<div class="breadcrumbs__container">
+				<ul class="breadcrumbs__list">
+
+					<li class="breadcrumbs__item">
+						<a href="#" class="breadcrumbs__link">
+							Главная
+						</a>
+					</li>
+
+					<li class="breadcrumbs__dot">
+					</li>
+
+					<li class="breadcrumbs__item">
+						Новости
+					</li>
+
+				</ul>
+			</div>
+		</div>
+	</block>
+
+	<block name="main">
+		<include src="@components/pages/newses/newses.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="footer">
+		<include src="@components/layout/footer/footer.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="scroll">
+		<include src="@components/layout/scroll/scroll.html"></include>
+	</block>
+
+	<block name="popup">
+		<include src="@components/layout/popup/popup.html"></include>
+	</block>
+</template>

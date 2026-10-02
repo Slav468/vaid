@@ -1,0 +1,120 @@
+.contact {
+	display: flex;
+	gap: 2.4rem;
+	width: 100%;
+
+	// .contact__list
+	&__list {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4rem;
+	}
+
+	// .contact__item
+	&__item {
+		display: flex;
+		flex-flow: column wrap;
+		gap: 1.6rem 2.4rem;
+
+		&_connect {
+			flex-direction: row;
+
+			& .contact__link {
+				justify-content: center;
+				padding: 1.6rem 4rem;
+				background-color: var(--white, #ffffff);
+				border: 1px solid var(--gray-a3, #a3a3a3);
+				border-radius: 1rem;
+				transition:
+					color 0.3s,
+					background-color 0.3s;
+
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							color: var(--white, #ffffff);
+							background-color: var(--orange, #f46f4c);
+						}
+					}
+				}
+
+				@media (width <= toEm(525)) {
+					width: 100%;
+				}
+			}
+		}
+
+		&_address {
+			& .contact__link {
+				html:not([data-fls-touch]) & {
+					@media (any-hover: hover), (pointer: fine) {
+						&:hover {
+							text-decoration: underline;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// .contact__link
+	&__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.6rem;
+		font-size: 2.2rem;
+		font-weight: 300;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+		color: var(--gray-33, #333333);
+
+		@media (width <= toEm(525)) {
+			width: 100%;
+		}
+	}
+
+	// .contact__icon
+	&__icon {
+		display: flex;
+		width: 2rem;
+		height: 2.7rem;
+		color: var(--orange, #f46f4c);
+	}
+
+	// .contact__mode
+	&__mode {
+		margin-inline-start: 3.5rem;
+		font-size: 2.2rem;
+		font-weight: 300;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+		color: rgba(51, 51, 51, 0.6);
+	}
+
+	// .contact__button
+	&__button {
+		padding: 1.2rem 4.8rem;
+		font-size: 1.6rem;
+		font-weight: 600;
+		text-align: center;
+		color: var(--white, #ffffff);
+		background-color: var(--orange, #f46f4c);
+		border-radius: 0.8rem;
+	}
+
+	&__map {
+		flex: 1 1 auto;
+		overflow: hidden;
+		aspect-ratio: 930 / 470;
+		border-radius: 1rem;
+
+		@media (width <= toEm(525)) {
+			aspect-ratio: 345 / 350;
+		}
+	}
+
+	@media (width <= toEm(1024)) {
+		flex-direction: column;
+	}
+}

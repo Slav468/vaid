@@ -1,0 +1,256 @@
+.banner {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+
+	&__container {
+		@media (max-width: toEm($mobileSmall)) {
+			padding-inline: 0;
+		}
+	}
+
+	& .swiper {
+		position: relative;
+		width: 100%;
+		height: 54rem;
+		border-radius: 3.2rem;
+
+		@media (max-width: toEm($mobileSmall)) {
+			height: 48rem;
+			border-radius: 0;
+		}
+
+		&-slide {
+			position: relative;
+			overflow: hidden;
+			background: var(--orange-fd, #fd6a1e);
+			border-radius: 3.2rem;
+
+			@media (max-width: toEm($mobileSmall)) {
+				border-radius: 0;
+			}
+		}
+
+		& .swiper-button-prev,
+		.swiper-button-next {
+			position: absolute;
+			z-index: 1;
+			top: 50%;
+			width: 4.2rem;
+			height: 4rem;
+			padding: 1.2rem 1.6rem;
+			color: var(--white, #ffffff);
+			background: var(--rgba-white-60, rgba(255, 255, 255, 0.6));
+			border-radius: 50%;
+			cursor: pointer;
+			translate: 0 -50%;
+			backdrop-filter: blur(8px);
+
+			@media (max-width: toEm($mobileSmall)) {
+				display: none;
+			}
+
+			& svg {
+				width: 100%;
+				height: 100%;
+			}
+		}
+
+		& .swiper-button-next {
+			right: 0.8rem;
+			rotate: 180deg;
+		}
+
+		& .swiper-button-prev {
+			left: 0.8rem;
+		}
+
+		& .swiper-pagination {
+			position: absolute;
+			bottom: 2rem;
+			left: 50%;
+			display: flex;
+			gap: 0.6rem;
+
+			&-bullet {
+				display: flex;
+				width: 0.9rem;
+				height: 0.9rem;
+				background: var(--rgba-white-60, rgba(255, 255, 255, 0.6));
+				border-radius: 1.6rem;
+				cursor: pointer;
+				transition: width 0.3s ease 0s;
+
+				&-active {
+					width: 3.2rem;
+					height: 0.9rem;
+					background: var(--white, #ffffff);
+					border-radius: 1.6rem;
+				}
+			}
+		}
+	}
+
+	&__content {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 2.4rem;
+		width: fit-content;
+		height: 100%;
+		padding: 8.2rem;
+		opacity: 0;
+		transition:
+			translate 1.5s ease 0.3s,
+			opacity 1.5s ease 0.3s;
+		translate: 50% 0;
+
+		.swiper-slide-active & {
+			opacity: 1;
+			translate: 0 0;
+		}
+
+		@media (max-width: toEm($mobileSmall)) {
+			justify-content: flex-start;
+			padding: 8rem 4.5rem 4.5rem;
+		}
+	}
+
+	&__figure {
+		position: absolute;
+		z-index: 0;
+		top: 9%;
+		left: 1.8%;
+		aspect-ratio: 655 / 555;
+		width: 62rem;
+		height: 55.5rem;
+		background-color: var(--orange-84, #ff843e);
+		border-radius: 2rem;
+		rotate: -10deg;
+
+		@media (max-width: toEm($mobileSmall)) {
+			top: 5%;
+			left: 9%;
+			width: 34rem;
+			height: 47rem;
+		}
+	}
+
+	&-img {
+		position: absolute;
+		z-index: 0;
+		right: 10%;
+		bottom: 0;
+		overflow: hidden;
+		aspect-ratio: 790 / 525;
+		width: 50.3185%;
+		border-radius: 2rem;
+		opacity: 0;
+		transition:
+			rotate 1s ease 0.3s,
+			translate 1s ease 0.3s,
+			bottom 0.5s ease 0.3s,
+			opacity 1.5s ease 0.3s;
+		translate: 0 50%;
+
+		.swiper-slide-active & {
+			bottom: 5%;
+			filter: grayscale(1);
+			opacity: 1;
+			rotate: 10deg;
+			translate: 0 0;
+			animation-name: gray-scale;
+			animation-duration: 2s;
+			animation-timing-function: ease;
+			animation-delay: 1.5s;
+			animation-fill-mode: forwards;
+
+			@media (max-width: toEm(525)) {
+				rotate: -10deg;
+			}
+		}
+
+		& img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		@media (max-width: toEm(525)) {
+			bottom: 5%;
+			left: 15.5%;
+			width: 31rem;
+			height: 21rem;
+			rotate: 0deg;
+			translate: 0 0;
+		}
+	}
+
+	&-head {
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+
+		&__title {
+			font-family: var(--font-second, 'Montserrat', sans-serif);
+			font-size: 6.4rem;
+			font-weight: 700;
+			line-height: 1.2;
+			color: var(--white-blue, #f5f7f9);
+
+			@media (max-width: toEm($mobileSmall)) {
+				font-size: 3.2rem;
+				font-weight: 700;
+				line-height: 1.2;
+			}
+		}
+
+		&__text {
+			font-size: 3.2rem;
+			font-weight: 600;
+			line-height: 1.2;
+			color: var(--white-blue, #f5f7f9);
+
+			@media (max-width: toEm($mobileSmall)) {
+				font-size: 1.6rem;
+				font-weight: 600;
+				line-height: 1.2;
+			}
+		}
+	}
+
+	&__link {
+		width: fit-content;
+		padding-block: 0.8rem;
+		padding-inline: 3.2rem;
+		font-size: 2rem;
+		font-weight: 600;
+		line-height: 1.2;
+		color: var(--white-blue, #f5f7f9);
+		background: var(--blue, #307fe2);
+		border-radius: 0.8rem;
+
+		@media (max-width: toEm($mobileSmall)) {
+			font-size: 1.6rem;
+			font-weight: 600;
+			line-height: 1.2;
+		}
+	}
+}
+
+@keyframes gray-scale {
+	0% {
+		filter: grayscale(1);
+	}
+
+	50% {
+		filter: grayscale(0.5);
+	}
+
+	100% {
+		filter: grayscale(0);
+	}
+}

@@ -1,0 +1,67 @@
+<template src="@components/templates/chapter/chapter.html" locals='{
+		"title":"Разделы",
+		"lang":"ru",
+		"preloader": {
+			"enable":"false",
+			"once":"false"
+		},
+		"keywords":"",
+		"description":""
+	}'>
+	<block name="header">
+		<include src="@components/layout/header/header.html"
+			locals='{"active":"chapter"}'></include>
+	</block>
+
+	<block name="breadcrumbs">
+		<div data-fls-breadcrumbs class="breadcrumbs">
+			<div class="breadcrumbs__container">
+				<ul class="breadcrumbs__list">
+
+					<li class="breadcrumbs__item">
+						<a href="#" class="breadcrumbs__link">
+							Главная
+						</a>
+					</li>
+
+					<li class="breadcrumbs__dot">
+					</li>
+
+					<li class="breadcrumbs__item">
+						Хобби и отдых
+					</li>
+
+				</ul>
+			</div>
+		</div>
+	</block>
+
+	<block name='sliders'>
+		<include src="@components/layout/slider/slider-chapter.html">
+		</include>
+	</block>
+
+	<block name="main">
+		<include src="@components/custom/chapter/chapter.html"
+			locals='{}'>
+		</include>
+	</block>
+
+	<block name="aside">
+		<include src="@components/custom/filter/filter.html">
+		</include>
+	</block>
+
+	<block name="footer">
+		<include src="@components/layout/footer/footer.html" locals='{}'>
+		</include>
+	</block>
+
+	<block name="scroll">
+		<include src="@components/layout/scroll/scroll.html"></include>
+	</block>
+
+	<block name="popup">
+		<include src="@components/layout/popup/popup.html"></include>
+	</block>
+</template>

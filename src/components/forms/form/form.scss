@@ -1,0 +1,105 @@
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 3.2rem;
+
+	&-head {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+
+		&__title {
+			font-size: 3.2rem;
+			font-weight: 600;
+			color: #0f1523;
+		}
+
+		&__subtitle {
+			font-size: 1.8rem;
+			font-weight: 400;
+			color: var(--gray-75, #6b7280);
+		}
+	}
+
+	&-fieldset {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+
+		&__title {
+			font-size: 2rem;
+			font-weight: 300;
+			color: rgba(51, 51, 51, 0.6);
+		}
+
+		&:has(.form__rating) {
+			flex-direction: column;
+			gap: 1.6rem;
+		}
+	}
+
+	&-checkbox {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.2rem;
+
+		&__text {
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: var(--gray-75, #6b7280);
+
+			& a {
+				color: var(--blue, #307fe2);
+			}
+		}
+	}
+
+	&__rating {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1.6rem;
+
+		&-text {
+			font-size: 1.8rem;
+			font-weight: 300;
+			color: rgba(51, 51, 51, 0.6);
+
+			@media (width <= toEm(375)) {
+				font-size: 1.4rem;
+			}
+		}
+	}
+
+	&__label {
+		font-size: 1.4rem;
+		font-weight: 400;
+		color: var(--gray-75, #6b7280);
+
+		& span {
+			color: var(--blue, #307fe2);
+		}
+	}
+
+	&__button {
+		padding: 1.2rem;
+		font-size: 1.6rem;
+		font-weight: 600;
+		text-align: center;
+		color: #f5f7f9;
+		background-color: var(--orange, #f46f4c);
+		border: 0.1rem solid var(--orange, #f46f4c);
+		border-radius: 0.8rem;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
+
+		&:disabled {
+			color: var(--orange, #f46f4c);
+			background-color: var(--white, #ffffff);
+			border: 0.1rem solid var(--orange, #f46f4c);
+			opacity: 0.5;
+			pointer-events: none;
+		}
+	}
+}

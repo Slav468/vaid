@@ -1,0 +1,96 @@
+.control {
+	display: none;
+
+	@media (width <= toEm(991)) {
+		display: flex;
+		width: 100%;
+	}
+
+	&-item {
+		display: flex;
+		gap: 0.1rem;
+	}
+
+	&-button {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+		padding-block: 0.8rem;
+		padding-inline: 1.2rem;
+		border: 0.1rem solid var(--gray-d9, #d9d9d9);
+		border-radius: 0.8rem;
+		outline: none;
+
+		&__text {
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: var(--gray-3c, #3c3c3c);
+		}
+
+		&__icon {
+			width: 1.6rem;
+			height: 1.6rem;
+			color: var(--gray-3c, #3c3c3c);
+
+			& svg {
+				width: 100%;
+				height: 100%;
+				transition: rotate 0.3s ease 0s;
+			}
+		}
+
+		&.active {
+			background-color: var(--gray-3c, #3c3c3c);
+			border-color: transparent;
+			border-radius: 0.8rem 0 0 0.8rem;
+
+			& .control {
+				&-button {
+					&__text {
+						color: var(--white, #ffffff);
+					}
+
+					&__icon {
+						color: var(--white, #ffffff);
+
+						&_chevron {
+							& svg {
+								rotate: 180deg;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&_close {
+			width: 0;
+			padding: 0;
+			border: none;
+
+			&.active {
+				width: fit-content;
+				padding: 0.8rem 1.2rem;
+				border-radius: 0 0.8rem 0.8rem 0;
+			}
+		}
+	}
+
+	&-slider {
+		display: flex;
+		width: 100%;
+	}
+
+	& .swiper {
+		&-control {
+			overflow: visible;
+			display: flex;
+			width: 100%;
+		}
+
+		&-slide {
+			width: fit-content;
+		}
+	}
+}

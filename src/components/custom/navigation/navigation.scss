@@ -1,0 +1,51 @@
+.navigation {
+	display: flex;
+
+	// .navigation__list
+	&__list {
+		display: flex;
+		align-items: center;
+		gap: 1.6rem;
+	}
+
+	// .navigation__item
+	&__item {
+		display: flex;
+		align-items: center;
+	}
+
+	// .navigation__link
+	&__link {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.8rem;
+		font-size: 1.6rem;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	// .navigation__icon
+	&__icon {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+
+		& * {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&__drop {
+		& .navigation {
+			&__icon {
+				width: 0.9rem;
+				height: 0.5rem;
+			}
+		}
+	}
+}

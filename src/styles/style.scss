@@ -1,0 +1,434 @@
+// -------------------------------------
+// Подключение CSS-переменных
+// ---------------------------
+@use 'includes/variables.css';
+
+// --------------------------
+// Подключение общих удаленных шрифтов (Google Fonts)
+// --------------------------------------------
+
+// -----------------------------------------------
+// Стили тега BODY
+// ---------------------------------------------
+
+html {
+	font-size: #{$fontSize};
+
+	// scrollbar-gutter: stable;
+	scroll-behavior: smooth;
+	scrollbar-width: thin;
+	scrollbar-color: var(--orange, #ff6a00) var(--white, #ffffff);
+}
+
+body {
+	min-width: #{$minWidth}rem;
+	min-height: 100dvh;
+	font-family: $fontFamily;
+	color: $mainColor;
+	background-color: var(--white, #ffffff);
+
+	// Скролл заблокирован
+	[data-fls-scrolllock] & {
+		overflow: hidden;
+		touch-action: none;
+		overscroll-behavior: none;
+	}
+
+	// Сайт загружен
+	[data-fls-loaded] & {
+	}
+}
+
+// -------------------------------------------
+// Оболочка WRAPPER
+// -------------------------------------------
+.wrapper {
+	overflow: clip;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3rem;
+	min-height: 100%;
+
+	// Прижимаем footer
+	> main {
+		flex: 1 1 auto;
+		width: 100%;
+	}
+
+	// Фикс для слайдеров
+	> * {
+		min-width: 0;
+	}
+}
+
+// --------------------------------------
+// Ограничивающий контейнер
+// --------------------------------------
+
+[class*='__container'] {
+	width: 100%;
+	max-width: 160rem;
+
+	// padding-inline: 6vw;
+	@media (width <= toEm(1600)) {
+		// max-width: none;
+		padding-inline: 1.6rem;
+	}
+}
+
+// -----------------------------
+// Общие стили для всего сайта
+// -----------------------------
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: 1.8rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--black, #000000);
+	transition: color 0.3s ease 0s;
+
+	&__icon {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 2rem;
+		height: 2rem;
+	}
+
+	&__text {
+		@media (width <= toEm(480)) {
+			display: none;
+		}
+	}
+
+	&:hover {
+		color: var(--red-fe, #fe3e3e);
+	}
+
+	&_favorite {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 2.8rem;
+		height: 2.8rem;
+		cursor: pointer;
+		scale: 1;
+
+		html:not([data-fls-touch]) & {
+			@media (any-hover: hover), (pointer: fine) {
+				&:hover {
+					& svg {
+						width: 100%;
+						height: 100%;
+
+						& path {
+							stroke: var(--orange, #f46f4c);
+						}
+					}
+				}
+			}
+		}
+
+		& svg {
+			width: 100%;
+			height: 100%;
+
+			& path {
+				transition:
+					fill 0.3s,
+					stroke 0.3s;
+				fill: var(--rgba-white-60, rgba(255, 255, 255, 0.6));
+				stroke: var(--gray-75, #757575);
+			}
+		}
+
+		&.active,
+		&.voted {
+			scale: 1.2;
+
+			& svg {
+				& path {
+					fill: var(--red-fe, #fe3e3e);
+					stroke: var(--red-fe, #fe3e3e);
+				}
+			}
+		}
+	}
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 9.6rem;
+	width: 100%;
+	margin-block-end: 11rem;
+
+	@media (width <= toEm($mobileSmall)) {
+		gap: 6.4rem;
+		margin-block-end: 5rem;
+	}
+
+	&_article,
+	&_checkouts {
+		margin: 0;
+	}
+
+	&_success {
+		margin-block: 17rem;
+
+		@media (width <= toEm(768)) {
+			margin-block: 8rem;
+		}
+	}
+}
+
+.text {
+	font: revert;
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin: revert;
+		padding: revert;
+		font: revert;
+	}
+
+	h1 {
+		font-size: 3.2em;
+	}
+
+	h2 {
+		font-size: 2.4em;
+	}
+
+	h3 {
+		font-size: 2em;
+	}
+
+	h4 {
+		font-size: 1.6em;
+	}
+
+	h5 {
+		font-size: 1.4em;
+	}
+
+	h6 {
+		font-size: 1.2em;
+	}
+
+	p {
+		margin: revert;
+		padding: revert;
+		font: revert;
+		font-size: 1.6em;
+	}
+}
+
+.inner {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	margin-block-end: 11rem;
+
+	@media (width <= toEm($mobileSmall)) {
+		gap: 6.4rem;
+		margin-block-end: 5rem;
+	}
+
+	&__container {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(10, 1fr);
+		gap: 2.4rem;
+
+		&[data-chapter] {
+			& .inner {
+				&-head {
+					grid-column: 1 / -1;
+					grid-row: 1;
+					display: flex;
+					width: 100%;
+				}
+
+				&-control {
+					grid-column: 1 / -1;
+					grid-row: 2;
+					display: flex;
+					width: 100%;
+				}
+
+				&-body {
+					grid-column: 1 / -1;
+					grid-row: 3;
+					display: flex;
+					gap: 2.4rem;
+					width: 100%;
+				}
+
+				&-aside {
+					flex: 0 0 29.6rem;
+				}
+			}
+		}
+	}
+
+	&-head {
+		[class*='__container'] {
+			padding-inline: 0;
+		}
+	}
+
+	& .page {
+		grid-column: span 7;
+
+		&_basket {
+			margin: 0;
+
+			& .section {
+				&__container {
+					padding: 0;
+				}
+
+				&-head {
+					&__title {
+						@media (width <= toEm(768)) {
+							flex-direction: column;
+						}
+					}
+
+					&__link {
+						@media (width <= toEm(768)) {
+							align-self: flex-end;
+						}
+					}
+				}
+			}
+
+			&:has(.corf-empty) {
+				grid-column: 1 / -1;
+
+				& .section-head {
+					&__quantity,
+					&__link {
+						display: none;
+					}
+				}
+
+				& + aside {
+					display: none;
+				}
+			}
+		}
+
+		&_checkouts {
+			grid-column: span 6;
+
+			& + .aside-basket {
+				grid-column: 7 / -1;
+
+				& .aside-basket {
+					&__list {
+						padding: 1.2rem;
+					}
+				}
+
+				@media (width <= toEm(768)) {
+					grid-column: 1 / -1;
+				}
+			}
+		}
+
+		@media (width <= toEm(768)) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	& .aside {
+		display: flex;
+		flex-direction: column;
+		gap: 7.2rem;
+
+		&-news {
+			grid-column: span 3;
+			position: relative;
+			height: 100%;
+
+			@media (width <= toEm(768)) {
+				grid-column: span 12;
+			}
+		}
+
+		& .aside-banner {
+			position: sticky;
+			top: 3rem;
+
+			&__item {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				width: 100%;
+				height: 26.9rem;
+				background: var(--gray-d9, #d9d9d9);
+
+				@media (width <= toEm(768)) {
+					position: static;
+				}
+			}
+		}
+
+		&-filter {
+			@media (width <= toEm(991)) {
+				position: absolute;
+				left: -100%;
+			}
+		}
+	}
+}
+
+#popular {
+	& .swiper-popular {
+		overflow: visible;
+		width: 100%;
+	}
+
+	& .section {
+		&-head {
+			&__link {
+				gap: 2.4rem;
+
+				& .swiper-button-next,
+				& .swiper-button-prev {
+					width: 1rem;
+					height: 1.6rem;
+					cursor: pointer;
+
+					& svg {
+						width: 100%;
+						height: 100%;
+					}
+				}
+
+				& .swiper-button-next {
+					rotate: 180deg;
+				}
+			}
+		}
+	}
+}
+
+#chapter {
+	& .section {
+		&-body {
+			gap: 2rem;
+		}
+	}
+}

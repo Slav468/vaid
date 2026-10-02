@@ -1,0 +1,50 @@
+[data-fls-showmore] {
+}
+
+[data-fls-showmore-content] {
+}
+
+[data-fls-showmore-button] {
+	span {
+		&:last-child {
+			display: none;
+		}
+
+		.--showmore-active & {
+			display: none;
+
+			&:last-child {
+				display: block;
+			}
+		}
+	}
+}
+
+.show {
+	&__content {
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+	}
+
+	&__title {
+		font-size: 3.2rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--gray-52, #525964);
+	}
+
+	&__text {
+		font-size: 2rem;
+		font-weight: 400;
+		line-height: 1.5;
+		color: var(--gray-52, #525964);
+	}
+
+	&__button {
+		font-size: 2.4rem;
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--red-fe, #fe3e3e);
+	}
+}

@@ -1,0 +1,800 @@
+<!-- <link rel="stylesheet" href="@components/layout/popup/popup.scss"> -->
+
+<div data-fls-popup="call" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<form data-fls-form="dev" data-fls-form-popup="thank"
+					method="POST" action="#" class="form" id='form-call'>
+
+					<div class="form-head">
+						<div class="form-head__title">
+							<h3>
+								Обратный звонок
+							</h3>
+						</div>
+
+						<div class="form-head__subtitle">
+							<p>
+								Представьтесь, мы вам перезвоним
+							</p>
+						</div>
+					</div>
+
+					<div class="form-fieldset">
+						<label for="form-call-name" class='form__label'>
+							Имя
+							<span>*</span>
+						</label>
+						<input id="form-call-name" data-fls-input required
+							autocomplete="off" type="text" name="form[name]"
+							placeholder="Иван" class="input">
+					</div>
+
+					<div class="form-fieldset">
+						<label for="form-call-phone" class='form__label'>
+							Телефон <span>*</span>
+						</label>
+						<input data-fls-input autocomplete="off" type="text"
+							name="form[phone]" required
+							data-fls-input-mask="+7 (999) 999-99-99" class="input"
+							id='form-call-phone'>
+					</div>
+
+					<button type="submit" class="form__button" disabled>
+						Отправить
+					</button>
+
+					<div class="form-checkbox">
+						<label data-fls-checkbox class="checkbox">
+							<input data-fls-checkbox-disabled
+								class="checkbox__input" type="checkbox" value="agree"
+								name="form[agree]">
+							<span class="checkbox__icon">
+								<svg>
+									<use xlink:href="__spritemap#sprite-checkBold">
+									</use>
+								</svg>
+							</span>
+						</label>
+
+						<div class="form-checkbox__text">
+							Продолжая, вы соглашаетесь с
+							<a href="#">политикой конфиденциальности</a>
+						</div>
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="review" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<form data-fls-form="dev" data-fls-form-popup="thank"
+					method="POST" action="#" class="form" id='form-review'>
+
+					<div class="form-head">
+						<div class="form-head__title">
+							<h3>
+								Оставить отзыв
+							</h3>
+						</div>
+					</div>
+
+					<fieldset class="form-fieldset">
+						<label for="form-review-name" class='form__label'>
+							Имя
+							<span>*</span>
+						</label>
+						<input id="form-review-name" data-fls-input required
+							autocomplete="off" type="text" name="form[name]"
+							placeholder="Иван" class="input">
+					</fieldset>
+
+					<fieldset class="form-fieldset">
+						<label for="form-review-email" class='form__label'>
+							Email <span>*</span>
+						</label>
+						<input data-fls-input autocomplete="off" type="text"
+							name="form[email]" required
+							placeholder="Электронная почта" class="input"
+							id='form-review-email'>
+					</fieldset>
+
+					<fieldset class="form-fieldset">
+						<div class="form-fieldset__title">
+							Оценка
+						</div>
+
+						<div class="form__rating">
+							<div data-fls-rating="set" data-fls-rating-value="5"
+								class="rating">
+							</div>
+
+							<div class="form__rating-text">
+								Пожалуйста, оцените по шкале от 1 до 5
+							</div>
+						</div>
+					</fieldset>
+
+					<fieldset class="form-fieldset">
+						<label for="form-review-text" class='form__label'>
+							Текст отзыва
+						</label>
+
+						<textarea data-fls-input data-fls-input-autoheight
+							autocomplete="off" name="form[textarea]"
+							placeholder="Введите сообщение" class="input"
+							id='form-review-text'></textarea>
+					</fieldset>
+
+					<fieldset class="form-fieldset">
+						<div data-fls-upload class="upload">
+							<label class="upload-area">
+								<span class="upload-area__icon">
+									<svg>
+										<use xlink:href="__spritemap#sprite-clip"></use>
+									</svg>
+								</span>
+								<span class="upload-area__text">Прикрепить
+									фотографию</span>
+								<input type="file" accept="image/*" name="form[file]"
+									hidden id="upload-input">
+							</label>
+
+							<div class="upload-preview" id="upload-preview"></div>
+						</div>
+					</fieldset>
+
+					<button type="submit" class="form__button" disabled>
+						Отправить
+					</button>
+
+					<div class="form-checkbox">
+						<label data-fls-checkbox class="checkbox">
+							<input data-fls-checkbox-disabled
+								class="checkbox__input" type="checkbox" value="agree"
+								name="form[agree]">
+							<span class="checkbox__icon">
+								<svg>
+									<use xlink:href="__spritemap#sprite-checkBold">
+									</use>
+								</svg>
+							</span>
+						</label>
+
+						<div class="form-checkbox__text">
+							Нажимая кнопку «Отправить», Вы соглашаетесь с политикой
+							обработки <a href="#">персональных данных</a>
+						</div>
+					</div>
+
+				</form>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="product" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div data-fls-product class="product">
+					<div class="product__container">
+						<div class="product-slider">
+							<include
+								src="@components/layout/slider/slider-cart.html">
+							</include>
+						</div>
+
+						<div class="product-info">
+							<div class="product-title">
+								<h1>Бусы из элитного шунгита</h1>
+							</div>
+
+							<div class="product-text">
+								<p>
+									Классические бусы из отборного шунгита. Этот
+									уникальный камень с древней историей ценится не
+									только за сдержанный матово-черный цвет, который
+									подходит к любому стилю, но и за свои особые
+									природные свойства. Элегантное и осмысленное
+									украшение.
+								</p>
+							</div>
+
+							<div class="product-control">
+
+								<button type="button" data-button-favorite
+									class="button button_favorite">
+									<span class="button__icon">
+										<svg width="24" height="24" viewBox="0 0 24 24"
+											xmlns="http://www.w3.org/2000/svg">
+											<path
+												d="M12 21c-.3 0-.6-.1-.8-.3C6.1 16.6 3 13.7 3 9.9 3 7 5.2 5 7.8 5c1.6 0 3.1.7 4.2 1.9C13.1 5.7 14.6 5 16.2 5 18.8 5 21 7 21 9.9c0 3.8-3.1 6.7-8.2 10.8-.2.2-.5.3-.8.3z"
+												fill="none" stroke="#9CA3AF" stroke-width="2"
+												stroke-linecap="round"
+												stroke-linejoin="round" />
+										</svg>
+									</span>
+								</button>
+
+							</div>
+
+							<div class="product-price">
+								<div class="product-price__item">
+									900 ₽
+								</div>
+								<div
+									class="product-price__item product-price__item_old">
+									1100 ₽
+								</div>
+							</div>
+
+							<div class="product-props">
+								<div data-fls-props class="props">
+									<div class="props__list">
+
+										<div class="props-item">
+											<div class="props-item__title">
+												<p>Тип</p>
+											</div>
+
+											<div class="props-item__value">
+												<p>бижутерия</p>
+											</div>
+										</div>
+
+										<div class="props-item">
+											<div class="props-item__title">
+												<p>Основной материал</p>
+											</div>
+
+											<div class="props-item__value">
+												<p>шунгит</p>
+											</div>
+										</div>
+
+										<div class="props-item">
+											<div class="props-item__title">
+												<p>Цвет</p>
+											</div>
+
+											<div class="props-item__value">
+												<p>Глубокий матово-черный, антрацитовый</p>
+											</div>
+										</div>
+
+										<div class="props-item">
+											<div class="props-item__title">
+												<p>Длина изделия</p>
+											</div>
+
+											<div class="props-item__value">
+												<p>50 см</p>
+											</div>
+										</div>
+
+										<div class="props-item">
+											<div class="props-item__title">
+												<p>Диаметр бусин</p>
+											</div>
+
+											<div class="props-item__value">
+												<p>10 мм</p>
+											</div>
+										</div>
+
+										<div class="props-item props-item_link">
+											<div class="props-item__title">
+												<a href="#" data-fls-scrollto-top='40'
+													data-fls-scrollto='.tabs'>Все
+													характеристики</a>
+											</div>
+
+											<div class="props-item__value">
+											</div>
+										</div>
+
+									</div>
+								</div>
+							</div>
+
+							<div class="product-buttons">
+								<button type="button" aria-label="Добавить в корзину"
+									class="button button_cart">
+									<span class="button__text">В корзину</span>
+								</button>
+								<button type="button" aria-label="Купить сейчас"
+									class="button button_buy">
+									<span class="button__text">Купить сейчас</span>
+								</button>
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="order" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div data-fls-product class="product">
+					<div class="product__container">
+						<div class="product-slider">
+							<img src="" alt="Image">
+						</div>
+
+						<div class="product-info">
+							<div class="product-title">
+								<h1>Бусы из элитного шунгита</h1>
+							</div>
+
+							<div class="product-text">
+								<p>
+									Классические бусы из отборного шунгита. Этот
+									уникальный камень с древней историей ценится не
+									только за сдержанный матово-черный цвет, который
+									подходит к любому стилю, но и за свои особые
+									природные свойства. Элегантное и осмысленное
+									украшение.
+								</p>
+							</div>
+
+							<div class="product-price">
+								<div class="product-price__item">
+									900 ₽
+								</div>
+								<div
+									class="product-price__item product-price__item_old">
+									1100 ₽
+								</div>
+							</div>
+
+
+							<form data-fls-form data-fls-form-popup="thank"
+								method="POST" action="#" class="form" id='form-order'>
+
+								<div class="form-fieldset">
+									<label for="form-order-name" class='form__label'>
+										Имя
+										<span>*</span>
+									</label>
+									<input id="form-order-name" data-fls-input required
+										autocomplete="off" type="text" name="form[name]"
+										placeholder="Иван" class="input">
+								</div>
+
+								<div class="form-fieldset">
+									<label for="form-order-phone" class='form__label'>
+										Телефон <span>*</span>
+									</label>
+									<input data-fls-input autocomplete="off" type="text"
+										name="form[phone]" required
+										data-fls-input-mask="+7 (999) 999-99-99"
+										class="input" id='form-order-phone'>
+								</div>
+
+								<div class="form-fieldset">
+									<label for="form-order-phone" class='form__label'>
+										Комментарий <span>*</span>
+									</label>
+									<textarea data-fls-input data-fls-input-autoheight
+										autocomplete="off" name="form[textarea]"
+										placeholder="Введите комментарий" class="input"
+										id='form-order-text'></textarea>
+								</div>
+
+								<button type="submit" class="form__button" disabled>
+									Отправить
+								</button>
+
+								<div class="form-checkbox">
+									<label data-fls-checkbox class="checkbox">
+										<input data-fls-checkbox-disabled
+											class="checkbox__input" type="checkbox"
+											value="agree" name="form[agree]">
+										<span class="checkbox__icon">
+											<svg>
+												<use
+													xlink:href="__spritemap#sprite-checkBold">
+												</use>
+											</svg>
+										</span>
+									</label>
+
+									<div class="form-checkbox__text">
+										Продолжая, вы соглашаетесь с
+										<a href="#">политикой конфиденциальности</a>
+									</div>
+								</div>
+
+							</form>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="thank" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup__icon">
+					<svg>
+						<use xlink:href="__spritemap#sprite-check"></use>
+					</svg>
+				</div>
+
+				<div class="popup-head">
+					<div class="popup-head__title">
+						<h3>
+							Спасибо!
+						</h3>
+					</div>
+
+					<div class="popup-head__subtitle">
+						<p>
+							Наш менеджер перезвонит вам <br> в ближайшее время
+						</p>
+					</div>
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Закрыть
+				</button>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="filter-original" aria-hidden="true"
+	class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup-head">
+					<div class="popup-head__title" hidden>
+						<h3>
+							Оригинал
+						</h3>
+					</div>
+				</div>
+
+				<div data-fls-toggle class="toggle">
+					<div class="toggle__text">Оригинал</div>
+
+					<label class="toggle__label" for="popup-original">
+						<input data-sync="original" type="checkbox"
+							id="popup-original" class="toggle__input">
+					</label>
+
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Применить
+				</button>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="filter-hangs" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup-head">
+					<div class="popup-head__title">
+						<h3>
+							Особенности
+						</h3>
+					</div>
+				</div>
+
+				<div class="popup__inner">
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-seams" class="checkbox__input"
+							type="checkbox" value="seams" name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Проклеенные швы</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-inner" disabled
+							class="checkbox__input" type="checkbox" value="inner"
+							name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Внутренняя палатка</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-mosquito"
+							class="checkbox__input" type="checkbox" value="mosquito"
+							name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Противомоскитная
+							сетка</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-snow" class="checkbox__input"
+							type="checkbox" value="snow" name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">
+							Ветрозащитная/снегозащитная стенка
+						</span>
+					</label>
+
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Применить
+				</button>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="filter-delivery" aria-hidden="true"
+	class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup-head">
+					<div class="popup-head__title">
+						<h3>
+							Срок доставки
+						</h3>
+					</div>
+				</div>
+
+				<div class="popup__inner">
+
+					<div data-fls-radio class="options">
+
+						<label class="options__item">
+							<input data-sync="delivery" class="options__input"
+								type="radio" disabled value="tomorrow"
+								name="popup-option">
+							<span class="options__text">Завтра</span>
+						</label>
+
+						<label class="options__item">
+							<input data-sync="delivery" class="options__input"
+								type="radio" value="3days" name="popup-option">
+							<span class="options__text">До 3 дней</span>
+						</label>
+
+						<label class="options__item">
+							<input data-sync="delivery" class="options__input"
+								type="radio" value="7days" name="popup-option">
+							<span class="options__text">До 7 дней</span>
+						</label>
+
+						<label class="options__item">
+							<input data-sync="delivery" checked
+								class="options__input" type="radio" value="any"
+								name="popup-option">
+							<span class="options__text">Любой</span>
+						</label>
+
+					</div>
+
+
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Применить
+				</button>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="filter-price" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup-head">
+					<div class="popup-head__title">
+						<h3>
+							Цена, ₽
+						</h3>
+					</div>
+				</div>
+
+				<div class="popup__inner">
+
+					<div data-fls-range class="range">
+
+						<div class="range-inputs">
+							<div class="range-inputs__item">
+
+								<input data-fls-input data-fls-mincost type="number"
+									class="input range-inputs__input" min="200"
+									data-sync="price-min">
+							</div>
+							<div class="range-inputs__item">
+
+								<input data-fls-input data-fls-maxcost type="number"
+									class="input range-inputs__input" min="1"
+									max="245000" data-max-value="245000"
+									data-sync="price-max">
+							</div>
+						</div>
+
+						<div data-range-slider class="range-slider"></div>
+
+
+					</div>
+
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Применить
+				</button>
+
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div data-fls-popup="cookies" aria-hidden="true" class="popup">
+	<div data-fls-popup-wrapper class="popup__wrapper">
+		<div data-fls-popup-body class="popup__body">
+			<button data-fls-popup-close type="button" class="popup__close">
+				<svg>
+					<use xlink:href="__spritemap#sprite-close"></use>
+				</svg>
+			</button>
+
+			<div data-fls-popup-content class="popup__content">
+				<!-- Контент -->
+
+				<div class="popup-head">
+					<div class="popup-head__title">
+						<h3>
+							Сайт использует файлы Cookie
+						</h3>
+					</div>
+				</div>
+
+				<div class="popup__inner">
+
+					<p> Мы используем cookie-файлы, чтобы получить статистику,
+						которая помогает нам улучшить сервис для Вас с целью
+						персонализации сервисов и предложений. Вы можете прочитать
+						подробнее о cookie-файлах или изменить настройки браузера.
+						Продолжая пользоваться сайтом без изменения настроек, вы
+						даёте согласие на использование ваших cookie-файлов.
+						<a href="gooogle.com">Политику использования cookies вы
+							можете
+							прочитать здесь.</a>
+					</p>
+
+				</div>
+
+				<button type="button" data-fls-popup-close
+					class="popup__button">
+					Принять
+				</button>
+
+			</div>
+
+		</div>
+	</div>
+</div>

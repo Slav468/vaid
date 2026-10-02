@@ -1,0 +1,144 @@
+.header {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+
+	// .header__container
+	&__container {
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+
+		@media (width <= toEm(768)) {
+			gap: 1.6rem;
+		}
+	}
+
+	&-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+
+		&__navigation {
+			display: flex;
+
+			@media (width <= toEm(768)) {
+				display: none;
+			}
+		}
+
+		&__social {
+			& .social {
+				&__link {
+					&:not(.social__link_phone) {
+						@media (width <= toEm(768)) {
+							display: none;
+						}
+					}
+				}
+
+				&__button {
+					@media (width <= toEm(768)) {
+						display: none;
+					}
+				}
+			}
+		}
+
+		@media (width <= toEm(768)) {
+			padding-block: 2.4rem;
+		}
+	}
+
+	&-middle {
+		display: flex;
+		align-items: center;
+		gap: 2.4rem;
+
+		@media (width <= toEm(768)) {
+			gap: 1.4rem;
+		}
+	}
+
+	&-bottom {
+		display: flex;
+		width: 100%;
+		opacity: 0;
+
+		[data-fls-loaded] & {
+			opacity: 1;
+		}
+
+		& .navigation {
+			width: 100%;
+
+			&__list {
+				display: flex;
+				flex-wrap: nowrap;
+				justify-content: flex-start;
+				gap: 0;
+				width: 100%;
+			}
+
+			&__text {
+				text-wrap: nowrap;
+			}
+
+			&__icon {
+				width: 1.6rem;
+				height: 1.6rem;
+				color: var(--blue, #307fe2);
+			}
+
+			&__link {
+				font-size: 1.8rem;
+				font-weight: 600;
+			}
+
+			&__drop {
+				position: relative;
+				display: none;
+
+				& > ul {
+					position: absolute;
+					z-index: 20;
+					top: 100%;
+					right: auto;
+					left: 0;
+					display: none;
+					flex-direction: column;
+					padding: 0.8rem 0;
+					background: #ffffff;
+					border-radius: 0.8rem;
+					box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+				}
+
+				&.is-open > ul {
+					display: flex;
+				}
+
+				&-item {
+					&:not(:last-child) {
+						border-bottom: 1px solid #f0f0f0;
+					}
+
+					& .navigation__link {
+						display: flex;
+						padding: 1rem 1.6rem;
+						white-space: nowrap;
+						text-wrap: nowrap;
+
+						&:hover {
+							background: #f8f9fa;
+						}
+					}
+				}
+			}
+		}
+
+		@media (width <= 1024px) {
+			display: none;
+		}
+	}
+}

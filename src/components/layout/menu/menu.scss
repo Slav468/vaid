@@ -1,0 +1,257 @@
+.menu {
+	// .menu__body
+	&__body {
+		display: none;
+
+		@media (width <= toEm(768)) {
+			position: fixed;
+			z-index: 53;
+			top: 0;
+			left: -100%;
+			overflow: auto;
+			display: flex;
+			flex-direction: column;
+			gap: 2.4rem;
+			width: 100%;
+			height: 100svh;
+			background-color: var(--white, #ffffff);
+			transition: left 0.3s;
+
+			[data-fls-menu-open] & {
+				left: 0;
+
+				&::before {
+					left: 0;
+				}
+			}
+		}
+	}
+
+	&-head {
+		display: flex;
+		justify-content: space-between;
+		padding-block: 1.8rem;
+		padding-inline: 1.6rem;
+
+		// background: $unnamed-color;
+		border-radius: 1rem;
+		box-shadow: 0 0 8px 0 var(--rgba-black-05, rgba(0, 0, 0, 0.05));
+	}
+
+	&-login {
+		&__link {
+			display: flex;
+			align-items: center;
+			gap: 1.6rem;
+			padding: 1.6rem;
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: var(--gray-52, #525964);
+			border-top: 1px solid var(--gray-e5, #e5e7eb);
+			border-bottom: 1px solid var(--gray-e5, #e5e7eb);
+		}
+
+		&__icon {
+			width: 2.4rem;
+			height: 2.4rem;
+
+			& svg {
+				width: 100%;
+				height: 100%;
+			}
+		}
+	}
+
+	// .menu__list
+	&-list {
+		flex: 1 1 auto;
+		flex-direction: column;
+		padding-block: 1.6rem;
+
+		&__item {
+			display: flex;
+			justify-content: space-between;
+			font-size: 1.8rem;
+			font-weight: 400;
+			color: var(--gray-33, #333333);
+			border-block-end: 0.1rem solid var(--gray-e5, #e5e7eb);
+
+			&.menu-list__item_active {
+				background-color: #e8f0fe;
+
+				.menu-list__link {
+					color: #1a73e8;
+				}
+
+				.menu-list__arrow {
+					color: #1a73e8;
+
+					svg {
+						color: #1a73e8;
+					}
+				}
+			}
+		}
+
+		&__arrow {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 4rem;
+			height: 4rem;
+			cursor: pointer;
+			transition: all 0.2s ease;
+
+			& svg {
+				width: 50%;
+				height: 50%;
+				transition: transform 0.2s ease;
+				transform: rotate(-180deg);
+			}
+
+			&:hover {
+				& svg {
+					transform: rotate(-90deg) translateX(0.4rem);
+				}
+			}
+
+			&:active {
+				& svg {
+					transform: rotate(-90deg) scale(0.9);
+				}
+			}
+
+			&.active {
+				& svg {
+					transform: rotate(90deg);
+				}
+			}
+		}
+
+		&__link {
+			flex: 0 1 auto;
+			width: fit-content;
+			padding: 1.6rem;
+		}
+
+		@media (max-width: toEm($mobile)) {
+			display: flex;
+		}
+	}
+
+	&-links {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.6rem;
+		padding: 1.6rem;
+
+		&__button {
+			width: 27.6rem;
+			height: 4.3rem;
+			padding: 1.2rem 1.6rem;
+			font-size: 1.6rem;
+			font-weight: 600;
+			line-height: 1.2;
+			text-align: center;
+			color: var(--white, #ffffff);
+			background-color: var(--orange, #f46f4c);
+			border-radius: 0.8rem;
+			margin-block-end: 3.6rem;
+		}
+
+		&__link {
+			font-size: 1.8rem;
+			font-weight: 500;
+			line-height: 1.2;
+			text-align: center;
+			color: var(--gray-33, #333333);
+		}
+
+		&__socials {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		&__social {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 4rem;
+			height: 4rem;
+		}
+	}
+
+	// .menu__item
+	&__item {
+	}
+
+	// .menu__link
+	&__link {
+		@media (max-width: toEm($mobile)) {
+		}
+	}
+}
+
+// Burger Icon
+.icon-menu {
+	display: none;
+
+	@media (width <= toEm(768)) {
+		position: relative;
+		z-index: 0;
+		display: block;
+		width: 4rem;
+		height: 4rem;
+
+		@media (any-hover: none) {
+			cursor: default;
+		}
+
+		span,
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			width: 100%;
+			height: 0.3rem;
+			background-color: var(--orange, #f46f4c);
+			border-radius: 2rem;
+			transition: all 0.3s ease 0s;
+		}
+
+		span {
+			width: 70%;
+		}
+
+		&::before {
+			top: calc(0.15rem + 0.15rem);
+		}
+
+		&::after {
+			bottom: calc(0.15rem + 0.15rem);
+		}
+
+		span {
+			top: calc(50% - 1px);
+		}
+
+		[data-fls-menu-open] & {
+			span {
+				width: 0;
+			}
+
+			&::before {
+				top: calc(50% - 1px);
+				transform: rotate(-45deg);
+			}
+
+			&::after {
+				bottom: calc(50% - 1px);
+				transform: rotate(45deg);
+			}
+		}
+	}
+}

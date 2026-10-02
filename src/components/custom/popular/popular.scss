@@ -1,0 +1,65 @@
+.popular {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+
+	&::after,
+	&::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		width: 100%;
+		height: 100%;
+		background-color: var(--white, #ffffff);
+	}
+
+	&::before {
+		left: 0;
+		background: linear-gradient(
+			90deg,
+			rgba(255, 255, 255, 1) 85%,
+			transparent 100%
+		);
+		transform: translateX(-100%);
+	}
+
+	&::after {
+		right: 0;
+		background: linear-gradient(
+			90deg,
+			transparent 0%,
+			rgba(255, 255, 255, 1) 15%
+		);
+		transform: translateX(100%);
+	}
+
+	& .swiper-popular {
+		display: flex;
+		width: 100%;
+
+		& > .swiper-wrapper {
+			// gap: 1.6rem;
+
+			& > .swiper-slide {
+				width: calc(100% / 5 - 16px);
+
+				@media (width <= toEm(1024)) {
+					width: calc(100% / 4 - 16px);
+				}
+
+				@media (width <= toEm(768)) {
+					width: calc(100% / 3 - 16px);
+				}
+
+				@media (width <= toEm(525)) {
+					width: calc(100% / 2 - 16px);
+				}
+
+				@media (width <= toEm(525)) {
+					width: calc(60%);
+				}
+			}
+		}
+	}
+}

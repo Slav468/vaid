@@ -1,0 +1,129 @@
+.tabs {
+	display: flex;
+	flex-direction: column;
+	gap: 3.2rem;
+	width: 100%;
+
+	// .tabs__navigation
+	&__navigation {
+		overflow-x: auto;
+		display: flex;
+		gap: 3.2rem;
+		width: 100%;
+		padding-block: 1.6rem;
+		border-bottom: 0.1rem solid var(--gray-f3, #f3f4f6);
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			width: 0;
+		}
+	}
+
+	// .tabs__title
+	&__title {
+		position: relative;
+		display: flex;
+		font-size: 1.8rem;
+		font-weight: 400;
+		text-wrap: nowrap;
+		margin-block-end: 0.2rem;
+
+		&::before {
+			content: '';
+			position: absolute;
+			bottom: -1.8rem;
+			left: 0;
+			display: block;
+			width: 0;
+			height: 0.2rem;
+			background: var(--orange, #f46f4c);
+			transition: width 0.3s ease 0s;
+		}
+
+		&::after {
+			content: attr(data-reviews-count);
+			margin-inline-start: 0.5rem;
+			color: var(--gray-9c, #9ca3af);
+		}
+
+		html:not([data-fls-touch]) & {
+			@media (any-hover: hover), (pointer: fine) {
+				&:hover {
+					&::before {
+						width: 100%;
+					}
+				}
+			}
+		}
+
+		&.--tab-active {
+			&::before {
+				width: 100%;
+			}
+		}
+	}
+
+	// .tabs__content
+	&__content {
+		display: flex;
+		width: 100%;
+	}
+
+	// .tabs__body
+	&__body {
+		width: 100%;
+
+		&:has(.props) {
+			& * {
+				flex: 1 1 50%;
+			}
+
+			& .props {
+				flex: 1 1 50%;
+			}
+
+			@media (width <= toEm(768)) {
+				flex-direction: column;
+
+				& * {
+					flex: 1 1 100%;
+				}
+			}
+		}
+
+		& .props {
+			&-item {
+				border: none;
+				border-radius: 0.4rem;
+
+				&:nth-child(even) {
+					background: var(--gray-f3, #f3f4f6);
+				}
+
+				&:first-child {
+					border: none;
+				}
+
+				@media (width <= toEm(525)) {
+					flex-direction: row;
+
+					&__title {
+						padding: 1.6rem 1.2rem;
+					}
+
+					&__value {
+						padding: 1.6rem 1.2rem;
+					}
+				}
+			}
+		}
+
+		&:not([hidden]) {
+			display: flex;
+		}
+	}
+
+	@media (width <= toEm(768)) {
+		gap: 0;
+	}
+}

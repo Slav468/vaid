@@ -1,0 +1,170 @@
+:root {
+	/* Brand Colors */
+	--blue: #307fe2;
+	--purple: #9747ff;
+	--purple-blue: #8a38f5;
+	--orange: #f46f4c;
+
+	/* White & Gray Scale */
+	--white: #ffffff;
+	--white-dark: #f5f5f5;
+	--white-blue: #f5f7f9;
+	--white-gray: #dedede;
+	--gray-f3: #f3f4f6;
+	--gray-fc: #fcfcfc;
+	--gray-f5: #f5f5f5;
+	--gray-f0: #f0f0f0;
+	--gray-fa: #fafafa;
+	--gray-ee: #eeeeee;
+	--gray-e8: #e8e7e6;
+	--gray-e5: #e5e7eb;
+	--gray-e4: #e4e1e1;
+	--gray-eb: #ebebeb;
+	--gray-dd: #dddddd;
+	--gray-d9: #d9d9d9;
+	--gray-d6: #d6d3d3;
+	--gray-d4: #d4ebf2;
+	--gray-d3: #d3d3d3;
+	--gray-d0: #d0cdcd;
+	--gray-cc: #cccccc;
+	--gray-ce: #cecbcb;
+	--gray-b8: #b8b8b8;
+	--gray-bb: #bbbbbb;
+	--gray-b3: #b3b3b3;
+	--gray-b1: #b1aeae;
+	--gray-b0: #b0aeae;
+	--gray-aa: #aaaaaa;
+	--gray-a7: #a7a9ac;
+	--gray-a6: #a6a6a6;
+	--gray-99: #999999;
+	--gray-97: #979797;
+	--gray-75: #757575;
+	--gray-70: #707070;
+	--gray-52: #525964;
+	--gray-2c: #2c2c2c;
+	--gray-41: #414243;
+	--gray-9c: #9ca3af;
+	--gray-0f: #0f1523;
+	--gray-34: #343a44;
+	--gray-a3: #a3a3a3;
+	--gray-3c: #3c3c3c;
+	--gray-33: #333333;
+	--gray-29: #292929;
+	--gray-24: #242527;
+	--gray-11: #111827;
+	--gray-0d: #0d0a0a;
+	--black: #000000;
+
+	/* Accent Colors */
+	--orange-fd: #fd6a1e;
+	--orange-84: #ff843e;
+	--orange-ff: #ffa500;
+	--orange-fb: #fba001;
+	--orange-da: #daa520;
+	--red-fe: #fe3e3e;
+	--red-ff: #ff0000;
+	--red-dc: #dc143c;
+	--red-8b: #8b0000;
+	--red-cb: #cb2027;
+	--red-a9: #a90707;
+	--green-3f: #3fd44d;
+	--green-3f-dark: #3fb8af;
+	--green-7a: #7a956b;
+	--green-00: #006400;
+	--cyan-00: #00bfff;
+	--cyan-44: #44ccff;
+	--cyan-27: #27a7e7;
+	--blue-46: #4682b4;
+	--blue-07: #0077ff;
+	--blue-cc: #cce4ff;
+	--blue-30: #307fe2;
+	--purple-8a: #8a2be2;
+	--purple-da: #da70d6;
+	--purple-80: #800080;
+	--blue-62: #6257fe;
+	--blue-10: #100c46;
+	--blue-55: #5533ee;
+	--blue-99: #9933dd;
+	--blue-00: #0000ff;
+	--blue-f4: #f46f4c;
+
+	/* Special Colors */
+	--orange-fc: #fcdbd2;
+	--orange-f1: #f1ad70;
+	--white-fd: #fffdf2;
+	--blue-3f: #3fd44d;
+	--blue-00-88: #0088cc;
+	--blue-3b: #3b5998;
+	--blue-00-ac: #00aced;
+
+	/* Fonts */
+	--font-first: 'Nunito', sans-serif;
+	--font-second: 'Montserrat', sans-serif;
+	--font-icons: 'iconfont';
+
+	/* Font Size */
+	--font-size: 10px;
+
+	@media (width <= 1440px) {
+		--font-size: calc(100vw / 1600 * 10);
+	}
+
+	@media (width <= 1024px) {
+		--font-size: calc(100vw / 1024 * 10);
+	}
+
+	@media (width <= 768px) {
+		--font-size: calc(100vw / 768 * 10);
+	}
+
+	@media (width <= 525px) {
+		--font-size: calc(100vw / 525 * 10);
+	}
+
+	@media (width <= 489px) {
+		--font-size: calc(100vw / 489 * 10);
+	}
+
+	@media (width <= 390px) {
+		--font-size: calc(100vw / 390 * 10);
+	}
+
+	@media (width <= 375px) {
+		--font-size: calc(100vw / 375 * 8);
+	}
+}
+
+/* RGBA Color Variables */
+:root {
+	/* Black with opacity */
+	--rgba-black-90: rgba(0, 0, 0, 0.9);
+	--rgba-black-85: rgba(0, 0, 0, 0.85);
+	--rgba-black-80: rgba(0, 0, 0, 0.8);
+	--rgba-black-75: rgba(0, 0, 0, 0.75);
+	--rgba-black-60: rgba(0, 0, 0, 0.6);
+	--rgba-black-50: rgba(0, 0, 0, 0.5);
+	--rgba-black-45: rgba(0, 0, 0, 0.45);
+	--rgba-black-40: rgba(0, 0, 0, 0.4);
+	--rgba-black-30: rgba(0, 0, 0, 0.3);
+	--rgba-black-25: rgba(0, 0, 0, 0.25);
+	--rgba-black-10: rgba(0, 0, 0, 0.1);
+	--rgba-black-07: rgba(0, 0, 0, 0.07);
+	--rgba-black-05: rgba(0, 0, 0, 0.05);
+	--rgba-black-00: rgba(0, 0, 0, 0);
+
+	/* White with opacity */
+	--rgba-white-80: rgba(255, 255, 255, 0.8);
+	--rgba-white-70: rgba(255, 255, 255, 0.7);
+	--rgba-white-60: rgba(255, 255, 255, 0.6);
+	--rgba-white-50: rgba(255, 255, 255, 0.5);
+	--rgba-white-30: rgba(255, 255, 255, 0.3);
+
+	/* Gray with opacity */
+	--rgba-gray-90: rgba(30, 30, 30, 0.9);
+	--rgba-gray-a6: rgba(166, 166, 166, 0.45);
+	--rgba-gray-51: rgba(51, 51, 51, 0.6);
+	--rgba-gray-179: rgba(179, 183, 180, 0.5);
+
+	/* Green with opacity */
+	--rgba-green-50: rgba(39, 193, 72, 0.5);
+}

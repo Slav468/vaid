@@ -1,0 +1,38 @@
+<main data-fls-basket class="page page_basket">
+
+	<section data-fls-section class="section">
+		<div class="section__container">
+			<div class="section-head">
+				<div class="section-head__title">
+					<h1>
+						Корзина
+					</h1>
+
+					<span class="section-head__quantity">
+						3 товара
+					</span>
+				</div>
+
+				<div class="section-head__link">
+					<button type="button" class="button button_clear">
+						<span>Очистить корзину</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="section-body">
+				<!-- content -->
+				<!-- селектор corf_empty -
+				aside скрывается
+				количество товаров в заголовке
+				кнопка очистить корзину -->
+				<include src="@components/custom/corf/corf.html"></include>
+
+				<include src="@components/custom/corf/corfEmpty.html">
+				</include>
+
+			</div>
+		</div>
+	</section>
+
+</main>

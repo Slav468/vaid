@@ -1,0 +1,55 @@
+[data-fls-beforeafter] {
+	position: relative;
+}
+
+[data-fls-beforeafter-before],
+[data-fls-beforeafter-after] {
+	img {
+		user-select: none;
+	}
+}
+
+[data-fls-beforeafter-before] {
+	img {
+		width: 100%;
+	}
+}
+
+[data-fls-beforeafter-after] {
+	position: absolute;
+	top: 0;
+	right: 0;
+	overflow: hidden;
+	width: 50%;
+	height: 100%;
+
+	img {
+		position: absolute;
+		top: 0;
+		right: 0;
+		max-width: none;
+		height: 100%;
+	}
+}
+
+[data-fls-beforeafter-arrow] {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	left: 50%;
+	width: 0.188rem;
+	height: 100%;
+	background-color: var(--green-7a, #7a956b);
+	cursor: grab;
+
+	&::before,
+	&::after {
+		content: '';
+	}
+
+	&::before {
+	}
+
+	&::after {
+	}
+}

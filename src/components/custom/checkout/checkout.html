@@ -1,0 +1,226 @@
+<section data-fls-section class="section">
+
+	<div class="section-head">
+		<div class="section-head__title">
+			<h2>
+				Оформление заказа
+			</h2>
+		</div>
+
+		<div class="section-head__link">
+
+		</div>
+	</div>
+
+	<div class="section-body">
+		<!-- content -->
+
+		<div data-fls-checkout class="checkout">
+
+			<form data-fls-form class="checkout__form" method="POST"
+				action="#" id='checkout-form'>
+				<!-- Контактная информация -->
+				<fieldset class="checkout-fieldset checkout-contact">
+
+					<div class="checkout-fieldset__title">
+						<h3>Контактная информация</h3>
+					</div>
+
+					<div class="checkout-fieldset__body">
+						<!-- content -->
+						<div class="checkout-fieldset__item">
+							<label for="checkout-form-name"
+								class="checkout-fieldset__label">
+								Имя
+							</label>
+							<input data-fls-input required type="text"
+								name="form[name]" placeholder="Иван"
+								class="input checkout-fieldset__input"
+								id='checkout-form-name'>
+						</div>
+
+						<div class="checkout-fieldset__item">
+							<label for="checkout-form-surname"
+								class="checkout-fieldset__label">
+								Фамилия
+							</label>
+							<input data-fls-input required type="text"
+								name="form[surname]" placeholder="Иванов"
+								class="input checkout-fieldset__input"
+								id='checkout-form-surname'>
+						</div>
+
+						<div class="checkout-fieldset__item">
+							<label for="checkout-form-phone"
+								class="checkout-fieldset__label">
+								Номер телефона
+							</label>
+							<input data-fls-input required type="tel"
+								name="form[phone]"
+								data-fls-input-mask="+7 (999) 999-99-99"
+								class="input checkout-fieldset__input"
+								id='checkout-form-phone'>
+						</div>
+
+						<div class="checkout-fieldset__item">
+							<label for="checkout-form-email"
+								class="checkout-fieldset__label">
+								E-mail
+							</label>
+							<input data-fls-input required type="text"
+								name="form[email]" placeholder="podarki@mail.ru"
+								class="input checkout-fieldset__input"
+								id='checkout-form-email'>
+						</div>
+
+					</div>
+
+				</fieldset>
+
+				<!-- Способ получения -->
+				<fieldset class="checkout-fieldset checkout-delivery">
+					<div class="checkout-fieldset__title">
+						<h3>Способ получения</h3>
+					</div>
+
+
+					<!-- content -->
+					<div data-fls-tabs class="tabs">
+						<nav data-fls-tabs-titles class="tabs__navigation">
+							<button type="button" class="tabs__title">
+								Самовывоз
+							</button>
+							<button type="button" class="tabs__title --tab-active">
+								Доставка
+							</button>
+						</nav>
+						<div data-fls-tabs-body class="tabs__content">
+							<div class="tabs__body">
+								<div class="text">
+									Как только ваш заказ будет готов к выдаче, вы
+									получите уведомление, и сможете забрать его по
+									адресу:г. Москва, пр-т Независимости д. 180, каб.
+									300.
+								</div>
+							</div>
+							<div class="tabs__body">
+								<!-- content -->
+
+								<div class="checkout-fieldset__body">
+
+									<div class="checkout-fieldset__item">
+										<label for="checkout-form-address"
+											class="checkout-fieldset__label">
+											Адрес доставки
+										</label>
+										<input data-fls-input required type="text"
+											name="form[address]"
+											placeholder="Город, улица, дом"
+											class="input checkout-fieldset__input"
+											id='checkout-form-address'>
+									</div>
+
+									<div
+										class="checkout-fieldset__item checkout-fieldset__item_small">
+										<label for="checkout-form-entrance"
+											class="checkout-fieldset__label">
+											Подъезд
+										</label>
+										<input data-fls-input required type="text"
+											name="form[entrance]" placeholder="Подъезд"
+											class="input checkout-fieldset__input"
+											id='checkout-form-entrance'>
+									</div>
+
+									<div
+										class="checkout-fieldset__item checkout-fieldset__item_small">
+										<label for="checkout-form-floor"
+											class="checkout-fieldset__label">
+											Квартира
+										</label>
+										<input data-fls-input required type="text"
+											name="form[floor]" placeholder="Квартира"
+											class="input checkout-fieldset__input"
+											id='checkout-form-floor'>
+									</div>
+
+								</div>
+
+								<div class="checkout-fieldset__map">
+									<include src="@components/layout/ymap/ymap.html">
+									</include>
+								</div>
+
+
+
+							</div>
+						</div>
+					</div>
+
+
+
+				</fieldset>
+
+				<!-- Способ оплаты -->
+				<fieldset class="checkout-fieldset checkout-payment">
+					<div class="checkout-fieldset__title">
+						<h3>Выберите способ оплаты</h3>
+					</div>
+
+					<div class="checkout-fieldset__body">
+						<!-- content -->
+
+						<div data-fls-radio class="options">
+
+							<div class="options__list">
+
+								<div class="options__element">
+									<label class="options__item">
+										<input class="options__input" checked type="radio"
+											value="cash" name="option">
+										<span class="options__text">Оплата
+											наличными</span>
+									</label>
+
+									<div class="options__description">
+										<p>
+											Оплатить заказ наличными или банковской картой,
+											вы можете в магазине. При самовывозе или при
+											доставке вы сможете оплатить заказ в момент
+											получения.
+										</p>
+									</div>
+								</div>
+
+								<div class="options__element">
+									<label class="options__item">
+										<input class="options__input" type="radio"
+											value="cashless" name="option">
+										<span class="options__text">До 3 дней</span>
+									</label>
+
+									<div class="options__description">
+										<p>
+											При оформлении заказа и выборе оплаты
+											безналичным расчетом, вы предоставляете нам
+											необходимую информацию о вашей организации,
+											включая полное юридическое наименование,
+											реквизиты и контактные данные.
+										</p>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+
+					</div>
+				</fieldset>
+
+			</form>
+
+		</div>
+
+	</div>
+
+</section>

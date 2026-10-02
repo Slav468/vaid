@@ -1,0 +1,348 @@
+.qs-datepicker-container {
+	position: absolute;
+	z-index: 9001;
+
+	// border-radius: 0.26392em;
+	overflow: hidden;
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	flex-direction: column;
+	width: 15.625em;
+	margin: 5px;
+	padding: 5px;
+	font-family: sans-serif;
+	font-size: 1rem;
+	color: var(--black, #000000);
+	background: var(--black, #000000);
+	border-right: 1px solid var(--white, #ffffff);
+	border-left: 1px solid var(--orange-f1, #f1ad70);
+	box-shadow: 0 1.25em 1.25em -0.9375em var(--rgba-black-30, rgba(0, 0, 0, 0.3));
+	user-select: none;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		z-index: 2;
+		left: 0;
+		width: 100%;
+		height: 2px;
+		background-image: linear-gradient(
+			to right,
+			var(--orange-f1, #f1ad70) 0%,
+			var(--white-fd, #fffdf2) 100%
+		);
+	}
+
+	&::before {
+		top: 0;
+	}
+
+	&::after {
+		bottom: 0;
+	}
+}
+
+.qs-datepicker-container * {
+	box-sizing: border-box;
+}
+
+.qs-datepicker-container.qs-centered {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.qs-datepicker-container.qs-hidden {
+	display: none;
+}
+
+.qs-datepicker .qs-overlay {
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: 0;
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	padding: 0.5em;
+	color: var(--white, #ffffff);
+	background: var(--rgba-black-75, rgba(0, 0, 0, 0.75));
+	opacity: 1;
+	transition: opacity 0.3s;
+}
+
+.qs-datepicker .qs-overlay.qs-hidden {
+	z-index: -1;
+	opacity: 0;
+}
+
+.qs-datepicker .qs-overlay .qs-overlay-year {
+	display: block;
+	width: 80%;
+	margin: 0 auto;
+	padding: 0.25em 0;
+	font-size: 0.875em;
+	text-align: center;
+	color: var(--white, #ffffff);
+	background: var(--rgba-black-00, rgba(0, 0, 0, 0));
+	border: none;
+	border-bottom: 1px solid var(--white, #ffffff);
+	border-radius: 0;
+}
+
+.qs-datepicker .qs-overlay .qs-overlay-year::-webkit-inner-spin-button {
+	appearance: none;
+}
+
+.qs-datepicker .qs-overlay .qs-close {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding: 0.5em;
+	cursor: pointer;
+}
+
+.qs-datepicker .qs-overlay .qs-submit {
+	margin: 0 auto auto;
+	padding: 0.5em;
+	background: hsla(0deg, 0%, 50.2%, 0.4);
+	border: 1px solid var(--white, #ffffff);
+	border-radius: 0.2639em;
+	cursor: pointer;
+}
+
+.qs-datepicker .qs-overlay .qs-submit.qs-disabled {
+	color: grey;
+	border-color: grey;
+	cursor: not-allowed;
+}
+
+.qs-datepicker .qs-overlay .qs-overlay-month-container {
+	flex-grow: 1;
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.qs-datepicker .qs-overlay .qs-overlay-month {
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 33.3333%;
+	opacity: 0.5;
+	cursor: pointer;
+	transition: opacity 0.15s;
+}
+
+.qs-datepicker .qs-overlay .qs-overlay-month.active,
+.qs-datepicker .qs-overlay .qs-overlay-month:hover {
+	opacity: 1;
+}
+
+.qs-datepicker .qs-controls {
+	flex-grow: 1;
+	flex-shrink: 0;
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	color: var(--white, #ffffff);
+	background: var(--black, #000000);
+	filter: blur(0);
+	transition: filter 0.3s;
+	transition:
+		filter 0.3s,
+		filter 0.3s;
+}
+
+.qs-datepicker .qs-controls.qs-blur {
+	filter: blur(5px);
+}
+
+.qs-datepicker .qs-arrow {
+	position: relative;
+	width: 1.5625em;
+	height: 1.5625em;
+	border-radius: 0.2639em;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.qs-datepicker .qs-arrow:hover {
+	background: var(--rgba-black-10, rgba(0, 0, 0, 0.1));
+}
+
+.qs-datepicker .qs-arrow:hover.qs-left::after {
+	border-right-color: var(--black, #000000);
+}
+
+.qs-datepicker .qs-arrow:hover.qs-right::after {
+	border-left-color: var(--black, #000000);
+}
+
+.qs-datepicker .qs-arrow::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	border: 0.3906em solid var(--rgba-black-00, rgba(0, 0, 0, 0));
+	transition: border 0.2s;
+}
+
+.qs-datepicker .qs-arrow.qs-left::after {
+	border-right-color: grey;
+	right: 50%;
+	transform: translate(25%, -50%);
+}
+
+.qs-datepicker .qs-arrow.qs-right::after {
+	border-left-color: grey;
+	left: 50%;
+	transform: translate(-25%, -50%);
+}
+
+.qs-datepicker .qs-month-year {
+	font-weight: 700;
+	border-bottom: 1px solid var(--rgba-black-00, rgba(0, 0, 0, 0));
+	cursor: pointer;
+	transition: border 0.2s;
+}
+
+.qs-datepicker .qs-month-year:hover {
+	border-bottom: 1px solid grey;
+}
+
+.qs-datepicker .qs-month-year:active:focus,
+.qs-datepicker .qs-month-year:focus {
+	outline: none;
+}
+
+.qs-datepicker .qs-month {
+	padding-right: 0.5ex;
+}
+
+.qs-datepicker .qs-year {
+	padding-left: 0.5ex;
+}
+
+.qs-datepicker .qs-squares {
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	flex-wrap: wrap;
+	padding: 0.3125em;
+	color: var(--white, #ffffff);
+	filter: blur(0);
+	transition: filter 0.3s;
+	transition:
+		filter 0.3s,
+		filter 0.3s;
+}
+
+.qs-datepicker .qs-squares.qs-blur {
+	filter: blur(5px);
+}
+
+.qs-datepicker .qs-square {
+	display: -webkit-box;
+	display: flexbox;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 14.2857%;
+	height: 1.5625em;
+	border-radius: 0.2639em;
+	cursor: pointer;
+	transition: background 0.1s;
+}
+
+.qs-datepicker .qs-square.qs-current {
+	font-weight: 700;
+}
+
+.qs-datepicker .qs-square.qs-current span {
+	text-decoration: underline;
+}
+
+.qs-datepicker .qs-square.qs-active {
+	color: var(--black, #000000);
+	background: var(--white, #ffffff);
+}
+
+.qs-datepicker .qs-square.qs-range-date-start:not(.qs-range-date-6) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.qs-datepicker .qs-square.qs-range-date-middle {
+	background: var(--gray-d4, #d4ebf2);
+}
+
+.qs-datepicker
+	.qs-square.qs-range-date-middle:not(.qs-range-date-0, .qs-range-date-6) {
+	border-radius: 0;
+}
+
+.qs-datepicker .qs-square.qs-range-date-middle.qs-range-date-0 {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.qs-datepicker .qs-square.qs-range-date-end:not(.qs-range-date-0),
+.qs-datepicker .qs-square.qs-range-date-middle.qs-range-date-6 {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.qs-datepicker .qs-square.qs-disabled span {
+	opacity: 0.2;
+}
+
+.qs-datepicker .qs-square.qs-empty {
+	cursor: default;
+}
+
+.qs-datepicker .qs-square.qs-disabled {
+	cursor: not-allowed;
+}
+
+.qs-datepicker .qs-square.qs-day {
+	font-weight: 700;
+	color: grey;
+	cursor: default;
+}
+
+.qs-datepicker
+	.qs-square:not(.qs-empty, .qs-disabled, .qs-day, .qs-active):hover {
+	background: orange;
+}
+
+.qs-datepicker .qs-event {
+	position: relative;
+}
+
+.qs-datepicker .qs-event::after {
+	content: '';
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 0.46875em;
+	height: 0.46875em;
+	background: var(--blue-07, #0077ff);
+	border-radius: 50%;
+}
+
+.qs-datepicker .qs-event.qs-disabled::after,
+.qs-datepicker .qs-event.qs-empty::after {
+	background: var(--blue-cc, #cce4ff);
+}

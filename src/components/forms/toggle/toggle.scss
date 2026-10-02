@@ -1,0 +1,73 @@
+@use '@styles/settings';
+
+// Размеры и отступы
+$toggle-width: 5.4rem;
+$toggle-height: 2.5rem;
+$toggle-padding: 0.2rem;
+
+// Цвета из CSS переменных
+$toggle-inactive-bg: var(--gray-ee, #eeeeee);
+$toggle-active-bg: var(--orange, #f46f4c);
+$toggle-circle-bg: var(--white, #ffffff);
+
+// Вычисляемые размеры
+$circle-size: calc(#{$toggle-height} - #{$toggle-padding} * 2);
+$translate-distance: calc(
+	#{$toggle-width} - #{$circle-size} - #{$toggle-padding} * 2
+);
+
+.toggle {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+
+	&__input {
+		position: absolute;
+		width: 0;
+		height: 0;
+		opacity: 0;
+	}
+
+	&__label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: $toggle-width;
+		height: $toggle-height;
+		background: $toggle-inactive-bg;
+		border-radius: calc(#{$toggle-height} / 2);
+		cursor: pointer;
+		transition: background 0.3s;
+
+		&::after {
+			content: '';
+			width: $circle-size;
+			height: $circle-size;
+			margin: $toggle-padding;
+			background: $toggle-circle-bg;
+			border-radius: 50%;
+			transition: transform 0.3s;
+		}
+
+		&:has(.toggle__input:checked) {
+			background: $toggle-active-bg;
+
+			&::after {
+				transform: translateX($translate-distance);
+			}
+		}
+
+		&:has(.toggle__input[disabled]) {
+			opacity: 0.3;
+			cursor: default;
+			pointer-events: none;
+		}
+	}
+
+	&__text {
+		font-size: 2rem;
+		font-weight: 600;
+		line-height: 1.2;
+		color: var(--gray-3c, #3c3c3c);
+	}
+}

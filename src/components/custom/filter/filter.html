@@ -1,0 +1,176 @@
+<aside class="aside aside-filter inner-aside">
+
+	<div data-fls-filter class="filter">
+
+		<div class="filter__list">
+
+			<div class="filter-field" data-parram="price">
+
+				<div class="filter-field__title">
+					Цена, ₽
+				</div>
+
+				<div class="filter-field__list">
+
+					<div class="filter-field__item">
+						<div data-fls-range class="range">
+
+							<div class="range-inputs">
+								<div class="range-inputs__item">
+
+									<input data-fls-input data-fls-mincost type="number"
+										class="input range-inputs__input" min="200"
+										data-sync="price-min">
+								</div>
+								<div class="range-inputs__item">
+
+									<input data-fls-input data-fls-maxcost type="number"
+										class="input range-inputs__input" min="1"
+										max="245000" data-max-value="245000"
+										data-sync="price-max">
+								</div>
+							</div>
+
+							<div data-range-slider class="range-slider"></div>
+
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="filter-field" data-parram="delivery">
+
+				<div class="filter-field__title">
+					Срок доставки
+				</div>
+
+				<div class="filter-field__list">
+
+					<div class="filter-radio">
+						<div data-fls-radio class="options">
+
+							<label class="options__item">
+								<input data-sync="delivery" disabled
+									class="options__input" type="radio" value="tomorrow"
+									name="option">
+								<span class="options__text">Завтра</span>
+							</label>
+
+							<label class="options__item">
+								<input data-sync="delivery" class="options__input"
+									type="radio" value="3days" name="option">
+								<span class="options__text">До 3 дней</span>
+							</label>
+
+							<label class="options__item">
+								<input data-sync="delivery" class="options__input"
+									type="radio" value="7days" name="option">
+								<span class="options__text">До 7 дней</span>
+							</label>
+
+							<label class="options__item">
+								<input data-sync="delivery" checked
+									class="options__input" type="radio" value="any"
+									name="option">
+								<span class="options__text">Любой</span>
+							</label>
+
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+
+			<div class="filter-field" data-parram="original">
+
+				<div class="filter-field__title" hidden>
+					Оригинал
+				</div>
+
+				<div data-fls-toggle class="toggle">
+					<div class="toggle__text">Оригинал</div>
+
+					<label class="toggle__label" for="original">
+						<input data-sync="original" type="checkbox" id="original"
+							class="toggle__input">
+					</label>
+
+				</div>
+
+			</div>
+
+			<div class="filter-field" data-parram="hangs">
+
+				<div class="filter-field__title">
+					Особенности
+				</div>
+
+				<div class="filter-field__list">
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-seams" class="checkbox__input"
+							type="checkbox" value="seams" name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Проклеенные швы</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-inner" disabled
+							class="checkbox__input" type="checkbox" value="inner"
+							name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Внутренняя палатка</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-mosquito"
+							class="checkbox__input" type="checkbox" value="mosquito"
+							name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">Противомоскитная
+							сетка</span>
+					</label>
+
+					<label data-fls-checkbox class="checkbox">
+						<input data-sync="feature-snow" class="checkbox__input"
+							type="checkbox" value="snow" name="hangs[]">
+						<span class="checkbox__icon">
+							<svg>
+								<use xlink:href="__spritemap#sprite-checkBold"></use>
+							</svg>
+						</span>
+						<span class="checkbox__text">
+							Ветрозащитная/снегозащитная стенка
+						</span>
+					</label>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<div class="aside-banner">
+		<div class="aside-banner__item">
+			баннер
+		</div>
+	</div>
+
+</aside>

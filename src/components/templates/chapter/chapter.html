@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<include src="@components/layout/head/head.html" locals='{
+		"title":"[[title]]",
+		"preloader": {
+			"enable":"[[preloader.enable]]",
+			"once":"[[preloader.once]]"
+		},
+		"keywords":"[[keywords]]",
+		"description":"[[description]]"
+	}'>
+</include>
+<script type="module"
+	src="@components/templates/chapter/chapter.js"></script>
+<link rel="stylesheet"
+	href="@components/templates/chapter/chapter.scss">
+
+<body>
+	<div class="wrapper">
+		<block name="header"></block>
+		<block name="breadcrumbs"></block>
+		<div class="inner">
+			<div class="inner__container" data-chapter>
+				<div class="inner-head">
+					<block name='sliders'>
+					</block>
+				</div>
+
+				<div class="inner-control">
+					<include src="@components/custom/control/control.html">
+					</include>
+				</div>
+
+				<div class="inner-body">
+
+					<block name="aside">
+					</block>
+
+					<block name="main">
+					</block>
+
+				</div>
+			</div>
+
+		</div>
+		<block name="footer"></block>
+	</div>
+
+	<block name="scroll"></block>
+	<block name="popup"></block>
+	<script type="module" src="@js/app.js"></script>
+</body>
+
+</html>

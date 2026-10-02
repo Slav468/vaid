@@ -1,0 +1,99 @@
+// <RATING>
+// Сниппет (HTML): rating
+// Rating
+$star: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAgMEwxMy4wOSA2LjI2TDIwIDcuMjdMMTUgMTIuMTRMMTYuMTggMTkuMDJMMTAgMTUuNzdMMy44MiAxOS4wMkw1IDEyLjE0TDAgNy4yN0w2LjkxIDYuMjZMMTAgMFoiIGZpbGw9IiNFNUU3RUIiIC8+PC9zdmc+';
+$starActive: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAgMEwxMy4wOSA2LjI2TDIwIDcuMjdMMTUgMTIuMTRMMTYuMTggMTkuMDJMMTAgMTUuNzdMMy44MiAxOS4wMkw1IDEyLjE0TDAgNy4yN0w2LjkxIDYuMjZMMTAgMFoiIGZpbGw9IiNGQkEwMDEiIC8+PC9zdmc+';
+$starGap: 0;
+$starWidth: toRem(38.4);
+$starHeight: toRem(38.4);
+
+@media (width <= toEm(768)) {
+	$starWidth: toRem(24);
+	$starHeight: toRem(24);
+}
+
+.rating {
+	display: inline-block;
+
+	// .rating__items
+	&__items {
+		display: inline-flex;
+		align-items: flex-start;
+		gap: $starGap;
+
+		[data-fls-rating='set'] & {
+			@media (any-hover: hover) {
+				&:hover {
+					.rating__item {
+						background: url($starActive) 0 0 / $starWidth no-repeat;
+					}
+				}
+			}
+		}
+	}
+
+	// .rating__item
+	&__item {
+		flex: 0 0 $starWidth;
+		position: relative;
+		width: $starWidth;
+		height: $starHeight;
+		background: url($star) 0 0 / $starWidth no-repeat;
+		transition: all 0.3s;
+
+		&--active {
+			background: url($starActive) 0 0 / $starWidth no-repeat;
+		}
+
+		span {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 0%;
+			height: $starHeight;
+			background: url($starActive) 0 0 / $starWidth no-repeat;
+		}
+
+		&:not(:last-child) {
+			&::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: $starGap;
+				height: 100%;
+				transform: translateX(100%);
+
+				[data-rating='set'] & {
+					cursor: pointer;
+				}
+			}
+		}
+
+		[data-fls-rating='set'] & {
+			@media (any-hover: hover) {
+				&:hover {
+					~ .rating__item {
+						background: url($star) 0 0 / $starWidth no-repeat;
+
+						span {
+							display: none;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// .rating__input
+	&__input {
+		display: block;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+
+		[data-fls-rating='set'] & {
+			cursor: pointer;
+		}
+	}
+}

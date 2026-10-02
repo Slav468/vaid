@@ -1,0 +1,168 @@
+.aside {
+	&-basket {
+		grid-column: 8/ -1;
+		position: relative;
+		display: flex;
+		width: 100%;
+		height: 100%;
+		margin-block-start: 6rem;
+
+		// .aside-basket__list
+		&__list {
+			position: sticky;
+			top: 3rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.6rem;
+			width: 100%;
+			height: fit-content;
+			padding: 3.2rem;
+			border: 0.2rem solid var(--gray-f3, #f3f4f6);
+			border-radius: 0.8rem;
+		}
+
+		&__products {
+			display: flex;
+			flex-direction: column;
+			gap: 1.2rem;
+		}
+
+		&__title {
+			font-size: 3.2rem;
+			font-weight: 500;
+			line-height: 1.4;
+			color: #525964;
+		}
+
+		// .aside-basket__item
+		&__item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		// .aside-basket__name
+		&__name {
+			display: inline-flex;
+			gap: 1.2rem;
+		}
+
+		// .aside-basket__text
+		&__text {
+			font-size: 1.8rem;
+			font-weight: 400;
+			color: var(--gray-52, #525964);
+		}
+
+		// .aside-basket__quantity
+		&__quantity {
+			font-size: 1.8rem;
+			font-weight: 400;
+			color: var(--gray-9c, #9ca3af);
+		}
+
+		// .aside-basket__value
+		&__value {
+			font-size: 2rem;
+			font-weight: 500;
+			color: var(--gray-0f, #0f1523);
+		}
+
+		// .aside-basket__promo
+		&__promo {
+			display: flex;
+			margin-block: 1.6rem;
+
+			& input {
+				padding: 1.7rem 1.8rem;
+				font-size: 1.6rem;
+				font-weight: 400;
+				line-height: 1.1;
+				color: var(--gray-9c, #9ca3af);
+				border: 0.2rem solid var(--gray-f3, #f3f4f6);
+				border-radius: 0.8rem;
+
+				&::placeholder {
+					transition: opacity 0.3s;
+				}
+
+				&:focus::placeholder {
+					opacity: 0;
+				}
+			}
+		}
+
+		// .aside-basket__button
+		&__button {
+			padding: 1.2rem 3.2rem;
+			font-size: 1.6rem;
+			font-weight: 600;
+			text-align: center;
+			background-color: var(--orange, #f46f4c);
+			border-radius: 0.8rem;
+
+			& .button {
+				color: var(--white-blue, #f5f7f9);
+			}
+		}
+
+		@media (width <= toEm(768)) {
+			grid-column: 1 / -1;
+			margin-block-start: 0;
+		}
+	}
+
+	&-product {
+		display: flex;
+		gap: 1.6rem;
+		padding: 1.6rem;
+		border: 2px solid #f3f4f6;
+		border-radius: 0.8rem 0.8rem 0 0;
+
+		&__image {
+			flex-shrink: 0;
+			width: 8rem;
+			height: 14rem;
+
+			& img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+		}
+
+		&__info {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			width: 100%;
+		}
+
+		&__price {
+			display: flex;
+			justify-content: flex-end;
+			gap: 1.6rem;
+			width: 100%;
+		}
+
+		&__name {
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: rgba(51, 51, 51, 0.6);
+		}
+
+		&__quantity {
+			font-size: 1.8rem;
+			font-weight: 500;
+			line-height: 1.4;
+			color: rgba(51, 51, 51, 0.6);
+		}
+
+		&__value {
+			font-size: 2rem;
+			font-weight: 500;
+			line-height: 1.4;
+			color: #525964;
+		}
+	}
+}
